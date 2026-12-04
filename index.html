@@ -107,7 +107,7 @@ function waLink(){const t='نتيجة اختبار الوحدة الأولى - �
 function result(){const p=Math.round(S.sc/Q.length*100);
  const lv=p>=90?['مذهل! أنت متفوق.','🏆']:p>=80?['ممتاز، أداء رائع.','🥇']:p>=70?['جيد جدًا، استمر.','🥈']:p>=50?['جيد، ويمكنك تحقيق الأفضل.','🥉']:['لا تستسلم، حاول مرة أخرى وستتحسن.','💪'];
  const bd=[];if(p>=90)bd.push('🌟 متفوق');if(S.best>=5)bd.push('🔥 سلسلة '+nf(S.best)+' متتالية');if(S.sc===Q.length)bd.push('💎 درجة كاملة');if(S.time<900)bd.push('⚡ سريع');bd.push('📚 أنهيت الاختبار');
- $.innerHTML=`<div class="card"><div class="hero">${lv[1]}</div><p style="text-align:center;font-weight:700;margin:0 0 4px">الطالب: <span style="color:var(--pr)">${esc(S.name)}</span></p><div class="big"><span id="cn">٠</span> / ${nf(Q.length)}</div><p style="text-align:center;font-weight:700;font-size:1.2rem;margin:0">${lv[0]}</p>
+ $.innerHTML=`<div class="card"><div class="hero">${lv[1]}</div><p style="text-align:center;font-weight:700;margin:0 0 4px">الطالب: <span style="color:var(--pr)">${esc(S.name)}</span></p><div class="big"><span id="cn">${nf(S.sc)}</span> / ${nf(Q.length)}</div><p style="text-align:center;font-weight:700;font-size:1.2rem;margin:0">${lv[0]}</p>
  <div class="stats"><div>النسبة<b>${nf(p)}٪</b></div><div>الصحيحة<b>${nf(S.ok)}</b></div><div>الخاطئة<b>${nf(S.no)}</b></div><div>تم حلها<b>${nf(Q.length)}</b></div><div>الوقت<b>${fmt(S.time)}</b></div><div>أطول سلسلة<b>${nf(S.best)}</b></div></div>
  <div class="badges" style="text-align:center">${bd.map(b=>`<span>${b}</span>`).join('')}</div>
  <p class="tag" style="text-align:center;margin:10px 0 0">${SUBMIT_URL?'✅ تم تسجيل نتيجتك باسم '+esc(S.name):'ℹ️ نتيجتك محفوظة على جهازك — ابعتها للمعلم من الزر تحت'}</p>
@@ -116,7 +116,7 @@ function result(){const p=Math.round(S.sc/Q.length*100);
  <div id="rv" class="hide">${Q.map((q,i)=>{const a=S.ans[i],opts=q.t==='tf'?['صح','خطأ']:q.o;const fa=x=>q.t==='m'?x.map(k=>opts[k]).join('، '):opts[x[0]];const ca=q.t==='m'?q.a:[q.a];
  return `<div class="rv ${a.g?'ok':'no'}"><b>${nf(i+1)}. ${q.q}</b><p>${a.g?'✅':'❌'} إجابتك: ${fa(a.sel)}</p>${a.g?'':`<p>✔ الصحيحة: ${fa(ca)}</p><p class="tag">⚠ تحتاج إلى مراجعة هذا السؤال</p>`}<p class="tag">${q.e}</p></div>`}).join('')}</div>`;
  snd.win();boom(p>=50?['🎉','⭐','✨','🏆']:['⭐']);
- let n=0;const el=document.getElementById('cn');const iv=setInterval(()=>{if(n>=S.sc||!el){clearInterval(iv);return}n++;el.textContent=nf(n);tone(500+n*40,.05,'sine',.05)},Math.max(10,400/Math.max(S.sc,1)));}
+ const el=document.getElementById('cn');if(el){el.textContent=nf(S.sc);el.style.animation='pop .5s'}}
 setInterval(()=>{if(S&&!S.over){const t=document.getElementById('tm');if(t)t.textContent='⏱ '+fmt(Math.floor((Date.now()-S.t0)/1000))}},1000);
 render();
 </script></body></html>
