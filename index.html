@@ -116,7 +116,7 @@ function result(){const p=Math.round(S.sc/Q.length*100);
  <div id="rv" class="hide">${Q.map((q,i)=>{const a=S.ans[i],opts=q.t==='tf'?['صح','خطأ']:q.o;const fa=x=>q.t==='m'?x.map(k=>opts[k]).join('، '):opts[x[0]];const ca=q.t==='m'?q.a:[q.a];
  return `<div class="rv ${a.g?'ok':'no'}"><b>${nf(i+1)}. ${q.q}</b><p>${a.g?'✅':'❌'} إجابتك: ${fa(a.sel)}</p>${a.g?'':`<p>✔ الصحيحة: ${fa(ca)}</p><p class="tag">⚠ تحتاج إلى مراجعة هذا السؤال</p>`}<p class="tag">${q.e}</p></div>`}).join('')}</div>`;
  snd.win();boom(p>=50?['🎉','⭐','✨','🏆']:['⭐']);
- let n=0;const el=document.getElementById('cn');const iv=setInterval(()=>{if(n>=S.sc||!el){clearInterval(iv);return}n++;el.textContent=nf(n);tone(500+n*40,.05,'sine',.05)},Math.max(60,900/Math.max(S.sc,1)));}
+ let n=0;const el=document.getElementById('cn');const iv=setInterval(()=>{if(n>=S.sc||!el){clearInterval(iv);return}n++;el.textContent=nf(n);tone(500+n*40,.05,'sine',.05)},Math.max(10,400/Math.max(S.sc,1)));}
 setInterval(()=>{if(S&&!S.over){const t=document.getElementById('tm');if(t)t.textContent='⏱ '+fmt(Math.floor((Date.now()-S.t0)/1000))}},1000);
 render();
 </script></body></html>
