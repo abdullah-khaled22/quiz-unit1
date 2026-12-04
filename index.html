@@ -68,8 +68,9 @@ const NEG=['لا بأس، حاول التعلم من الخطأ.','الخطأ خ
 const L=['أ','ب','ج','د','هـ','و'];
 const QPER=45;                 // ثواني لكل سؤال
 const DONE_KEY='quiz-unit1-done';
+const F={name:'entry.441701356',score:'entry.538853682',total:'entry.162091443',pct:'entry.1292641045',time:'entry.40975972',warn:'entry.1364586100'};
 const $=document.getElementById('app');
-let S=null,STUDENT='',SUBMIT_URL='',mute=false,showExp=true,AC=null,WARN=0,lastWarnAt=0;
+let S=null,STUDENT='',SUBMIT_URL='https://docs.google.com/forms/d/e/1FAIpQLSet94ApQGwag6FhShmsa6BIKRcV5YxOTW2PRi6XdG8n0x3Qjw/formResponse',mute=false,showExp=true,AC=null,WARN=0,lastWarnAt=0;
 const nf=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function tone(f,d,t='sine',v=.12,s=0){if(mute)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t;o.frequency.value=f;const n=AC.currentTime+s;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+d)}catch(e){}}
@@ -142,7 +143,8 @@ function submitScore(){
  markDone(data);
  try{const k='quiz-unit1-results';const a=JSON.parse(localStorage.getItem(k)||'[]');a.push(data);localStorage.setItem(k,JSON.stringify(a))}catch(e){}
  if(!SUBMIT_URL)return;
- const b=new URLSearchParams({name:data.name,score:String(data.score),total:String(data.total),pct:String(data.pct),ok:String(data.ok),no:String(data.no),time:String(data.time),warn:String(data.warn),reason:data.reason,when:data.when});
+ const b=new URLSearchParams();
+ b.append(F.name,data.name);b.append(F.score,String(data.score));b.append(F.total,String(data.total));b.append(F.pct,String(data.pct));b.append(F.time,String(data.time));b.append(F.warn,String(data.warn));
  try{fetch(SUBMIT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:b.toString()}).catch(()=>{})}catch(e){}}
 function result(){const p=Math.round(S.sc/Q.length*100);
  const lv=p>=90?['مذهل! أنت متفوق.','🏆']:p>=80?['ممتاز، أداء رائع.','🥇']:p>=70?['جيد جدًا، استمر.','🥈']:p>=50?['جيد، ويمكنك تحقيق الأفضل.','🥉']:['لا تستلم، حاول مرة أخرى وستتحسن.','💪'];
